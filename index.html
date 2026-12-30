@@ -75,6 +75,15 @@ h1{font-size:26px;font-weight:800;margin:0 0 3px;line-height:1.4}
   text-decoration:none;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px}
 .dl:active{transform:translateY(1px)}
 .dl svg{width:14px;height:14px;fill:none;stroke:#a9d4ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.resume{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:9px;
+  background:rgba(47,139,255,.10);border:1px solid rgba(47,139,255,.28);border-radius:12px;padding:8px 10px}
+.resume .lbl{color:#c3d3e6;font-size:12.5px;font-weight:600;flex:1 1 auto}
+.resume button{background:#2f8bff;color:#fff;border:0;border-radius:999px;padding:6px 14px;
+  font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.resume button.ghost{background:transparent;color:#a9d4ff;border:1px solid rgba(47,139,255,.4)}
+.chip{display:inline-flex;align-items:center;gap:6px;margin-top:9px;margin-inline-start:8px;
+  background:rgba(127,209,255,.10);border:1px solid rgba(127,209,255,.32);color:#bfe3ff;
+  font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px;cursor:pointer}
 .player{margin-top:11px}
 .player:empty{display:none}
 .vid{display:block;width:100%;height:auto;max-height:78vh;background:#000;
@@ -143,6 +152,19 @@ var LESSONS = [
   var list = document.getElementById('list');
   var playing = null, openBox = null;
 
+  function pkey(L){ return 'phch01.pos.' + L.src; }
+  function getPos(L){
+    try{ var v = parseFloat(localStorage.getItem(pkey(L)));
+      return (isFinite(v) && v > 5) ? v : 0; }catch(e){ return 0; }
+  }
+  function setPos(L,t){ try{ localStorage.setItem(pkey(L), String(Math.floor(t))); }catch(e){} }
+  function clearPos(L){ try{ localStorage.removeItem(pkey(L)); }catch(e){} }
+  function fmt(t){
+    t = Math.max(0, Math.floor(t));
+    var m = Math.floor(t/60), sec = t%60;
+    return m + ':' + (sec < 10 ? '0' : '') + sec;
+  }
+
   if(!LESSONS.length){
     var e = document.createElement('div');
     e.className = 'empty';
@@ -203,7 +225,25 @@ var LESSONS = [
     dl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span>تحميل الحصة</span>';
     dl.addEventListener('click', function(ev){ ev.stopPropagation(); });
 
-    txt.appendChild(badges); txt.appendChild(h); txt.appendChild(ar); txt.appendChild(meta); txt.appendChild(dl);
+    txt.appendChild(badges); txt.appendChild(h); txt.appendChild(ar);
+    txt.appendChild(meta); txt.appendChild(dl);
+
+    /* زرار «كمّل من …» لو فيه موضع محفوظ */
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip';
+    chip.style.display = 'none';
+    chip.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      toggle(getPos(L));
+    });
+    txt.appendChild(chip);
+
+    function refreshChip(){
+      var pos = getPos(L);
+      if(pos > 0){ chip.style.display = 'inline-flex'; chip.textContent = '▶ كمّل من ' + fmt(pos); }
+      else { chip.style.display = 'none'; }
+    }
 
     row.appendChild(thumb); row.appendChild(txt);
     art.appendChild(row);
@@ -212,35 +252,86 @@ var LESSONS = [
     box.className = 'player';
     art.appendChild(box);
 
-    function toggle(){
-      if(openBox === box){
+    var lastSaved = -1;
+
+    function toggle(startAt){
+      if(openBox === box && startAt === undefined){
         if(playing){ playing.pause(); playing = null; }
         box.innerHTML = ''; openBox = null;
+        refreshChip();
         return;
       }
-      if(openBox){ openBox.innerHTML = ''; }
-      if(playing){ playing.pause(); playing = null; }
+      if(openBox && openBox !== box){ openBox.innerHTML = ''; }
+      if(playing && playing !== null){ playing.pause(); playing = null; }
+      box.innerHTML = '';
+
+      var saved = getPos(L);
+
+      if(saved > 0 && startAt === undefined){
+        var bar = document.createElement('div');
+        bar.className = 'resume';
+        var lbl = document.createElement('span');
+        lbl.className = 'lbl';
+        lbl.textContent = 'وقفت عند ' + fmt(saved);
+        var b1 = document.createElement('button');
+        b1.type = 'button'; b1.textContent = 'كمّل من ' + fmt(saved);
+        var b2 = document.createElement('button');
+        b2.type = 'button'; b2.className = 'ghost'; b2.textContent = 'ابدأ من الأول';
+        b1.addEventListener('click', function(){ box.removeChild(bar); mount(saved); });
+        b2.addEventListener('click', function(){ clearPos(L); box.removeChild(bar); mount(0); refreshChip(); });
+        bar.appendChild(lbl); bar.appendChild(b1); bar.appendChild(b2);
+        box.appendChild(bar);
+      }
+
       var v = document.createElement('video');
       v.className = 'vid';
       v.controls = true;
-      v.preload = 'auto';
+      v.preload = 'metadata';
       v.poster = L.poster;
       v.src = L.src;
       v.setAttribute('playsinline','');
       v.setAttribute('webkit-playsinline','');
       v.setAttribute('x-webkit-airplay','allow');
-      box.appendChild(v);
-      openBox = box;
-      playing = v;
-      var p = v.play();
-      if(p && p.catch){ p.catch(function(){}); }
+
+      v.addEventListener('timeupdate', function(){
+        var d = v.duration || 0;
+        if(!d || !isFinite(d)) return;
+        if(v.currentTime >= d * 0.95){ clearPos(L); lastSaved = -1; return; }
+        if(v.currentTime > 5){
+          var t = Math.floor(v.currentTime);
+          if(t - lastSaved >= 5){ lastSaved = t; setPos(L, t); }
+        }
+      });
+      v.addEventListener('ended', function(){ clearPos(L); refreshChip(); });
+      v.addEventListener('pause', function(){ if(v.currentTime > 5) setPos(L, v.currentTime); refreshChip(); });
+
+      function mount(at){
+        box.appendChild(v);
+        openBox = box;
+        playing = v;
+        var go = function(){
+          if(at && at > 0){ try{ v.currentTime = at; }catch(e){} }
+          var p = v.play();
+          if(p && p.catch){ p.catch(function(){}); }
+        };
+        if(at && at > 0 && v.readyState < 1){
+          v.addEventListener('loadedmetadata', go, { once:true });
+        } else { go(); }
+      }
+
+      if(startAt !== undefined){
+        mount(startAt);
+      } else {
+        mount(0);
+      }
     }
 
-    row.addEventListener('click', toggle);
+    row.addEventListener('click', function(){ toggle(); });
     row.addEventListener('keydown', function(ev){
       if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); toggle(); }
     });
 
+    refreshChip();
     list.appendChild(art);
   });
 })();
