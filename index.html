@@ -97,8 +97,10 @@ h1{font-size:26px;font-weight:800;margin:0 0 3px;line-height:1.4}
   font-family:inherit;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer}
 .zoombtn:active{transform:translateY(1px)}
 .zoom{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center}
-.zoom video{width:100vh;height:100vw;max-width:none;max-height:none;border:0;border-radius:0;
+.zoom.portrait video{width:100vh;height:100vw;max-width:none;max-height:none;border:0;border-radius:0;
   object-fit:fill;transform:rotate(90deg)}
+.zoom.landscape video{width:100vw;height:100vh;max-width:none;max-height:none;border:0;border-radius:0;
+  object-fit:contain;transform:none}
 .zoom .zx{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;
   width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;
   border:0;font-size:18px;line-height:1;cursor:pointer}
@@ -205,12 +207,24 @@ var LESSONS = [
     ov.appendChild(v); ov.appendChild(x);
     document.body.appendChild(ov);
     document.body.style.overflow = 'hidden';
+
+    /* بورتريه: نلف الفيديو ٩٠° عشان يتملى لما الموبايل يتلف — لاندسكيب: من غير دوران */
+    function applyOrient(){
+      var portrait = window.innerHeight > window.innerWidth;
+      ov.classList.toggle('portrait', portrait);
+      ov.classList.toggle('landscape', !portrait);
+    }
+    applyOrient();
+    window.addEventListener('resize', applyOrient);
+    window.addEventListener('orientationchange', applyOrient);
     try{ v.currentTime = ct; }catch(e){}
     if(!wasPaused){ var pp = v.play(); if(pp && pp.catch){ pp.catch(function(){}); } }
     function close(){
       ov.removeChild(v);
       if(next && next.parentNode === parent){ parent.insertBefore(v, next); }
       else { parent.insertBefore(v, zbRef(v)); }
+      window.removeEventListener('resize', applyOrient);
+      window.removeEventListener('orientationchange', applyOrient);
       if(ov.parentNode){ ov.parentNode.removeChild(ov); }
       document.body.style.overflow = '';
       try{ v.currentTime = ct; }catch(e){}
