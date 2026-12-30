@@ -70,6 +70,11 @@ h1{font-size:26px;font-weight:800;margin:0 0 3px;line-height:1.4}
   line-height:1.45;color:#fff}
 .lar{font-size:14px;font-weight:600;color:#c3d3e6;margin:0}
 .lmeta{color:#6f8399;font-size:12px;margin:6px 0 0}
+.dl{display:inline-flex;align-items:center;gap:6px;margin-top:9px;
+  background:rgba(47,139,255,.14);border:1px solid rgba(47,139,255,.38);color:#a9d4ff;
+  text-decoration:none;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px}
+.dl:active{transform:translateY(1px)}
+.dl svg{width:14px;height:14px;fill:none;stroke:#a9d4ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .player{margin-top:11px}
 .player:empty{display:none}
 .vid{display:block;width:100%;height:auto;max-height:78vh;background:#000;
@@ -119,19 +124,19 @@ var LESSONS = [
     ar:"المادة وتصنيفها",
     src:"phch01-s1.mp4",
     poster:"phch01-s1.jpg",
-    dur:"10:16" },
+    dur:"10:16", dl:"PHCH01-S1.mp4" },
   { n:2,
     en:"Atom · Molecule · Ion",
     ar:"الذرة والجزيء والأيون",
     src:"phch01-s2.mp4",
     poster:"phch01-s2.jpg",
-    dur:"11:33" },
+    dur:"11:33", dl:"PHCH01-S2.mp4" },
   { n:3,
     en:"Branches of Chemistry",
     ar:"فروع الكيمياء",
     src:"phch01-s3.mp4",
     poster:"phch01-s3.jpg",
-    dur:"10:13" }
+    dur:"10:13", dl:"PHCH01-S3.mp4" }
 ];
 
 (function(){
@@ -190,7 +195,15 @@ var LESSONS = [
     meta.className = 'lmeta';
     meta.textContent = 'الحصة ' + L.n + ' من 16 · Principles of Chemistry 1';
 
-    txt.appendChild(badges); txt.appendChild(h); txt.appendChild(ar); txt.appendChild(meta);
+    var dl = document.createElement('a');
+    dl.className = 'dl';
+    dl.href = L.src;
+    dl.setAttribute('download', L.dl || L.src);
+    dl.setAttribute('rel','noopener');
+    dl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg><span>تحميل الحصة</span>';
+    dl.addEventListener('click', function(ev){ ev.stopPropagation(); });
+
+    txt.appendChild(badges); txt.appendChild(h); txt.appendChild(ar); txt.appendChild(meta); txt.appendChild(dl);
 
     row.appendChild(thumb); row.appendChild(txt);
     art.appendChild(row);
