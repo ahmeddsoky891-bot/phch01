@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حصص الكورس — PH CH01 | كلية الصيدلة</title>
+<meta name="description" content="حصص كورس Principles of Chemistry 1 (PH CH01) — كلية الصيدلة، جامعة المنصورة الأهلية. تشغيل مباشر من المتصفح.">
+<meta name="theme-color" content="#0a1626">
+<meta property="og:type" content="website">
+<meta property="og:title" content="حصص الكورس — PH CH01">
+<meta property="og:description" content="حصص كورس Principles of Chemistry 1 — كلية الصيدلة، جامعة المنصورة الأهلية.">
+<meta property="og:image" content="phch01-s1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  background:#0a1626;
+  background-image:
+    radial-gradient(120% 70% at 80% -10%, #16365c 0%, rgba(22,54,92,0) 60%),
+    radial-gradient(90% 60% at 10% 0%, #102a47 0%, rgba(16,42,71,0) 55%),
+    linear-gradient(180deg,#0a1626 0%,#0c1c30 45%,#091320 100%);
+  background-attachment:fixed;
+  color:#eaf2fb;
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  line-height:1.85;-webkit-text-size-adjust:100%;
+  padding:calc(26px + env(safe-area-inset-top)) 16px calc(26px + env(safe-area-inset-bottom));
+}
+.wrap{width:100%;max-width:660px;margin:0 auto}
+
+/* ===== الهيدر ===== */
+.hero{margin-bottom:26px;text-align:right}
+.college{font-size:16.5px;font-weight:800;color:#eaf2fb;margin:0;line-height:1.65;letter-spacing:.1px}
+.college .dash{color:#2f8bff;font-weight:800;padding:0 2px}
+.rule{width:68px;height:3px;border-radius:2px;margin:11px 0 13px auto;
+  background:linear-gradient(270deg,#2f8bff,#7fd1ff)}
+h1{font-size:26px;font-weight:800;margin:0 0 3px;line-height:1.4}
+.sub{color:#93a7bd;font-size:13.5px;margin:0}
+.sub .en{direction:ltr;display:inline-block;color:#7fd1ff;font-weight:600}
+
+/* ===== قسم المادة ===== */
+.subject{background:rgba(255,255,255,.045);border:1px solid rgba(127,209,255,.14);
+  border-radius:20px;padding:16px 14px 6px}
+.sub-head{display:flex;align-items:center;gap:9px;padding:0 4px 12px;
+  border-bottom:1px solid rgba(127,209,255,.12);margin-bottom:12px}
+.dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#2f8bff;
+  box-shadow:0 0 0 4px rgba(47,139,255,.18)}
+.sub-title{direction:ltr;text-align:right;font-size:15px;font-weight:700;color:#eaf2fb;margin:0}
+.sub-title b{color:#7fd1ff;font-weight:800}
+
+/* ===== الحصص ===== */
+.lesson{background:rgba(11,27,45,.72);border:1px solid rgba(127,209,255,.12);
+  border-radius:16px;padding:11px;margin-bottom:11px}
+.row{display:flex;gap:12px;align-items:flex-start;cursor:pointer;outline:none}
+.row:focus-visible{outline:2px solid #2f8bff;outline-offset:3px;border-radius:12px}
+.thumb{position:relative;flex:0 0 auto;width:76px;height:135px;border-radius:11px;
+  overflow:hidden;background:#071320;border:1px solid rgba(127,209,255,.16)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.thumb .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,rgba(6,15,26,.05),rgba(6,15,26,.55))}
+.thumb .pl svg{width:32px;height:32px;fill:#fff;filter:drop-shadow(0 2px 8px #000b)}
+.txt{flex:1;min-width:0;padding-top:2px}
+.badges{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.lnum{display:inline-block;background:rgba(47,139,255,.16);border:1px solid rgba(47,139,255,.35);
+  color:#7fd1ff;font-size:11.5px;font-weight:700;padding:1px 10px;border-radius:999px}
+.ldur{direction:ltr;color:#7fd1ff;font-size:12px;font-weight:700}
+.ltitle{direction:ltr;text-align:right;font-size:16.5px;font-weight:800;margin:0 0 2px;
+  line-height:1.45;color:#fff}
+.lar{font-size:14px;font-weight:600;color:#c3d3e6;margin:0}
+.lmeta{color:#6f8399;font-size:12px;margin:6px 0 0}
+.player{margin-top:11px}
+.player:empty{display:none}
+.vid{display:block;width:100%;height:auto;max-height:78vh;background:#000;
+  border-radius:12px;border:1px solid rgba(127,209,255,.16)}
+
+/* ===== الفوتر ===== */
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:22px;color:#5d7186;font-size:11.5px}
+.foot .copy{min-width:0}
+.juwana{direction:ltr;color:#7fd1ff;font-weight:700;font-size:13px;white-space:nowrap}
+.empty{background:rgba(11,27,45,.72);border:1px solid rgba(127,209,255,.12);
+  border-radius:14px;padding:18px;color:#93a7bd;font-size:14px;text-align:center;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="college">كلية الصيدلة <span class="dash">—</span> جامعة المنصورة الأهلية</p>
+    <div class="rule" aria-hidden="true"></div>
+    <h1>حصص الكورس</h1>
+    <p class="sub">مستوى أول — ترم أول <span class="en">· Principles of Chemistry 1</span></p>
+  </header>
+
+  <section class="subject">
+    <div class="sub-head">
+      <span class="dot" aria-hidden="true"></span>
+      <h2 class="sub-title"><b>PH CH01</b> — Principles of Chemistry 1</h2>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <footer class="foot">
+    <span class="juwana">Juwana &#9825;</span>
+    <span class="copy">&copy; 2026 — كلية الصيدلة، جامعة المنصورة الأهلية</span>
+  </footer>
+</div>
+
+<script>
+/* ==========================================================
+   إضافة حصة جديدة = عنصر واحد هنا + ملف الفيديو والصورة بتاعتها.
+   أسماء الملفات ثابتة من غير أي لاحقة نسخ: phch01-sN.mp4 / phch01-sN.jpg
+   ========================================================== */
+var LESSONS = [
+  { n:1,
+    en:"Matter & Classification",
+    ar:"المادة وتصنيفها",
+    src:"phch01-s1.mp4",
+    poster:"phch01-s1.jpg",
+    dur:"10:16" },
+  { n:2,
+    en:"Atom · Molecule · Ion",
+    ar:"الذرة والجزيء والأيون",
+    src:"phch01-s2.mp4",
+    poster:"phch01-s2.jpg",
+    dur:"11:33" },
+  { n:3,
+    en:"Branches of Chemistry",
+    ar:"فروع الكيمياء",
+    src:"phch01-s3.mp4",
+    poster:"phch01-s3.jpg",
+    dur:"10:13" }
+];
+
+(function(){
+  var list = document.getElementById('list');
+  var playing = null, openBox = null;
+
+  if(!LESSONS.length){
+    var e = document.createElement('div');
+    e.className = 'empty';
+    e.textContent = 'مفيش حصص مرفوعة لحد دلوقتي.';
+    list.appendChild(e);
+    return;
+  }
+
+  LESSONS.forEach(function(L){
+    var art = document.createElement('article');
+    art.className = 'lesson';
+
+    var row = document.createElement('div');
+    row.className = 'row';
+    row.setAttribute('role','button');
+    row.setAttribute('tabindex','0');
+    row.setAttribute('aria-label','شغّل الحصة ' + L.n + ': ' + L.en);
+
+    var thumb = document.createElement('div');
+    thumb.className = 'thumb';
+    var img = document.createElement('img');
+    img.src = L.poster; img.alt = ''; img.loading = 'lazy';
+    var pl = document.createElement('div');
+    pl.className = 'pl';
+    pl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    thumb.appendChild(img); thumb.appendChild(pl);
+
+    var txt = document.createElement('div');
+    txt.className = 'txt';
+
+    var badges = document.createElement('div');
+    badges.className = 'badges';
+    var num = document.createElement('span');
+    num.className = 'lnum';
+    num.textContent = 'الحصة ' + L.n;
+    var dur = document.createElement('span');
+    dur.className = 'ldur';
+    dur.textContent = L.dur;
+    badges.appendChild(num); badges.appendChild(dur);
+
+    var h = document.createElement('h3');
+    h.className = 'ltitle';
+    h.textContent = L.en;
+
+    var ar = document.createElement('p');
+    ar.className = 'lar';
+    ar.textContent = L.ar;
+
+    var meta = document.createElement('p');
+    meta.className = 'lmeta';
+    meta.textContent = 'الحصة ' + L.n + ' من 16 · Principles of Chemistry 1';
+
+    txt.appendChild(badges); txt.appendChild(h); txt.appendChild(ar); txt.appendChild(meta);
+
+    row.appendChild(thumb); row.appendChild(txt);
+    art.appendChild(row);
+
+    var box = document.createElement('div');
+    box.className = 'player';
+    art.appendChild(box);
+
+    function toggle(){
+      if(openBox === box){
+        if(playing){ playing.pause(); playing = null; }
+        box.innerHTML = ''; openBox = null;
+        return;
+      }
+      if(openBox){ openBox.innerHTML = ''; }
+      if(playing){ playing.pause(); playing = null; }
+      var v = document.createElement('video');
+      v.className = 'vid';
+      v.controls = true;
+      v.preload = 'auto';
+      v.poster = L.poster;
+      v.src = L.src;
+      v.setAttribute('playsinline','');
+      v.setAttribute('webkit-playsinline','');
+      v.setAttribute('x-webkit-airplay','allow');
+      box.appendChild(v);
+      openBox = box;
+      playing = v;
+      var p = v.play();
+      if(p && p.catch){ p.catch(function(){}); }
+    }
+
+    row.addEventListener('click', toggle);
+    row.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); toggle(); }
+    });
+
+    list.appendChild(art);
+  });
+})();
+</script>
+</body>
+</html>
