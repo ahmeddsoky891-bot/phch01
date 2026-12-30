@@ -89,6 +89,16 @@ h1{font-size:26px;font-weight:800;margin:0 0 3px;line-height:1.4}
   .txt{flex:0 1 auto;max-width:430px}
   .subject{padding:18px 18px 6px}
 }
+.zoombtn{display:inline-flex;align-items:center;gap:6px;margin-top:9px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(127,209,255,.3);color:#bfe3ff;
+  font-family:inherit;font-size:12.5px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer}
+.zoombtn:active{transform:translateY(1px)}
+.zoom{position:fixed;inset:0;background:#000;z-index:9999;display:flex;align-items:center;justify-content:center}
+.zoom video{width:100vh;height:100vw;max-width:none;max-height:none;border:0;border-radius:0;
+  transform:rotate(90deg)}
+.zoom .zx{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;
+  width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;
+  border:0;font-size:18px;line-height:1;cursor:pointer}
 .player{margin-top:11px}
 .player:empty{display:none}
 .vid{display:block;width:100%;height:auto;max-height:78vh;background:#000;
@@ -176,6 +186,41 @@ var LESSONS = [
     e.textContent = 'مفيش حصص مرفوعة لحد دلوقتي.';
     list.appendChild(e);
     return;
+  }
+
+  function overlayZoom(v){
+    var ct = v.currentTime || 0;
+    var wasPaused = v.paused;
+    var parent = v.parentNode, next = v.nextSibling;
+    var ov = document.createElement('div');
+    ov.className = 'zoom';
+    var x = document.createElement('button');
+    x.type = 'button'; x.className = 'zx'; x.textContent = '\u2715';
+    x.setAttribute('aria-label','\u0625\u063a\u0644\u0627\u0642');
+    ov.appendChild(v); ov.appendChild(x);
+    document.body.appendChild(ov);
+    document.body.style.overflow = 'hidden';
+    try{ v.currentTime = ct; }catch(e){}
+    if(!wasPaused){ var pp = v.play(); if(pp && pp.catch){ pp.catch(function(){}); } }
+    function close(){
+      ov.removeChild(v);
+      if(next && next.parentNode === parent){ parent.insertBefore(v, next); }
+      else { parent.insertBefore(v, zbRef(v)); }
+      if(ov.parentNode){ ov.parentNode.removeChild(ov); }
+      document.body.style.overflow = '';
+      try{ v.currentTime = ct; }catch(e){}
+      if(!wasPaused){ var q = v.play(); if(q && q.catch){ q.catch(function(){}); } }
+    }
+    function zbRef(el){ return el.parentNode ? el : parent.firstChild; }
+    x.addEventListener('click', close);
+    return close;
+  }
+  window.__phOverlay = overlayZoom;
+
+  function doZoom(v){
+    try{ if(v.webkitEnterFullscreen){ v.webkitEnterFullscreen(); return; } }catch(e){}
+    try{ if(v.requestFullscreen){ var pr = v.requestFullscreen(); if(pr && pr.catch){ pr.catch(function(){ overlayZoom(v); }); } return; } }catch(e){}
+    overlayZoom(v);
   }
 
   LESSONS.forEach(function(L){
@@ -310,8 +355,15 @@ var LESSONS = [
       v.addEventListener('ended', function(){ clearPos(L); refreshChip(); });
       v.addEventListener('pause', function(){ if(v.currentTime > 5) setPos(L, v.currentTime); refreshChip(); });
 
+      var zb = document.createElement('button');
+      zb.type = 'button';
+      zb.className = 'zoombtn';
+      zb.textContent = '\u2921 \u062a\u0643\u0628\u064a\u0631';
+      zb.addEventListener('click', function(ev){ ev.stopPropagation(); doZoom(v); });
+      box.appendChild(zb);
+
       function mount(at){
-        box.appendChild(v);
+        box.insertBefore(v, zb);
         openBox = box;
         playing = v;
         var go = function(){
